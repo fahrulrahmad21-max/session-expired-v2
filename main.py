@@ -1,21 +1,23 @@
-"""Entry for make.fun: Your Session Has Expired - The One-Line Version That Hurts.
+"""make.fun entry: Your Session Has Expired, the one-line version that hurts.
 
-Writes one funny, painful line about the expired-session notice to
+One painful line about an expired-session notice, written to
 /output/entry.txt. The gate allows 1 to 199 characters.
 """
 
-# The notice, built from named parts so the joke stays checkable.
-NOTICE = "Your session has expired. Please log in again"
-STING = "ideally before the password you just typed evaporates"
-PUNCHLINE = "and the two-factor code you already entered becomes a historical artifact"
+# The notice, split into beats so the sting lands in order.
+SEGMENTS = [
+    "Your session has expired. Please log in again",
+    "\u2014 ideally before the password you just typed evaporates",
+    "and the two-factor code you already entered becomes a historical artifact.",
+]
 
-LINE = f"{NOTICE} \u2014 {STING} {PUNCHLINE}."
+LINE = " ".join(SEGMENTS)
 
 MAX_CHARS = 199
-assert 1 <= len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, gate is 1-{MAX_CHARS}"
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, gate is 1-{MAX_CHARS}"
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
